@@ -1,0 +1,109 @@
+{
+  "limit_per_second": 10,
+  "scenarios": {
+    "boundary_30_rounds": {
+      "limiters": {
+        "fixed_window": {
+          "allowed": 310,
+          "peak_memory": 1,
+          "rejected": 290,
+          "requests": 600,
+          "worst_second": 20
+        },
+        "sliding_log": {
+          "allowed": 300,
+          "peak_memory": 10,
+          "rejected": 300,
+          "requests": 600,
+          "worst_second": 11
+        },
+        "token_bucket": {
+          "allowed": 301,
+          "peak_memory": 1,
+          "rejected": 299,
+          "requests": 600,
+          "worst_second": 12
+        }
+      },
+      "requests": 600
+    },
+    "burst_100_then_1_per_s_60s": {
+      "limiters": {
+        "fixed_window": {
+          "allowed": 70,
+          "peak_memory": 1,
+          "rejected": 90,
+          "requests": 160,
+          "worst_second": 10
+        },
+        "sliding_log": {
+          "allowed": 70,
+          "peak_memory": 10,
+          "rejected": 90,
+          "requests": 160,
+          "worst_second": 10
+        },
+        "token_bucket": {
+          "allowed": 70,
+          "peak_memory": 1,
+          "rejected": 90,
+          "requests": 160,
+          "worst_second": 10
+        }
+      },
+      "requests": 160
+    },
+    "busy_20_per_s_30s": {
+      "limiters": {
+        "fixed_window": {
+          "allowed": 300,
+          "peak_memory": 1,
+          "rejected": 300,
+          "requests": 600,
+          "worst_second": 11
+        },
+        "sliding_log": {
+          "allowed": 300,
+          "peak_memory": 10,
+          "rejected": 300,
+          "requests": 600,
+          "worst_second": 11
+        },
+        "token_bucket": {
+          "allowed": 309,
+          "peak_memory": 1,
+          "rejected": 291,
+          "requests": 600,
+          "worst_second": 19
+        }
+      },
+      "requests": 600
+    },
+    "steady_12_per_s_60s": {
+      "limiters": {
+        "fixed_window": {
+          "allowed": 600,
+          "peak_memory": 1,
+          "rejected": 120,
+          "requests": 720,
+          "worst_second": 11
+        },
+        "sliding_log": {
+          "allowed": 600,
+          "peak_memory": 10,
+          "rejected": 120,
+          "requests": 720,
+          "worst_second": 11
+        },
+        "token_bucket": {
+          "allowed": 609,
+          "peak_memory": 1,
+          "rejected": 111,
+          "requests": 720,
+          "worst_second": 13
+        }
+      },
+      "requests": 720
+    }
+  }
+}
